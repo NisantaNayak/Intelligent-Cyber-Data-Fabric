@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root[data-theme='dark'] {
+  --bg: 8 13 24; --surface: 14 21 36; --raised: 21 30 49; --line: 38 50 74;
+  --fg: 226 232 240; --muted: 127 142 168;
+  --teal: 45 212 191; --ai: 167 139 250; --store: 74 222 128; --amber: 251 191 36; --crit: 248 113 113; --warm: 96 165 250;
+}
+:root[data-theme='light'] {
+  --bg: 241 244 249; --surface: 255 255 255; --raised: 245 247 251; --line: 214 221 233;
+  --fg: 15 23 42; --muted: 90 104 130;
+  --teal: 13 148 136; --ai: 124 58 237; --store: 22 163 74; --amber: 202 138 4; --crit: 220 38 38; --warm: 37 99 235;
+}
+html, body, #root { height: 100%; }
+body { @apply bg-bg text-fg font-sans antialiased; margin: 0; }
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--line)) transparent; }
+@layer components {
+.card { @apply bg-surface border border-line rounded-lg; }
+.label { @apply text-[11px] uppercase tracking-wider text-muted font-medium; }
+.btn { @apply inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium border border-line bg-raised text-fg hover:border-teal/60 transition-colors disabled:opacity-40; }
+.btn-primary { @apply bg-teal/15 border-teal/50 text-teal; }
+.input { @apply bg-raised border border-line rounded-md px-2.5 py-1.5 text-xs text-fg outline-none focus:border-teal/70; }
+}
+
+/* React Flow theming */
+.react-flow { --xy-background-color: rgb(var(--bg)); --xy-controls-button-background-color: rgb(var(--surface)); --xy-controls-button-color: rgb(var(--fg)); --xy-controls-button-border-color: rgb(var(--line)); --xy-minimap-background-color: rgb(var(--surface)); --xy-attribution-background-color: transparent; }
+.react-flow__attribution { display: none; }
+@keyframes dash { to { stroke-dashoffset: -24; } }
+.edge-flow { stroke-dasharray: 6 6; animation: dash var(--flow-speed, 1s) linear infinite; }
+.edge-policy { stroke-dasharray: 3 6; animation: dash calc(var(--flow-speed, 1s) * 2) linear infinite; }
+@keyframes pulse-ring { 0%,100% { opacity: .35 } 50% { opacity: 1 } }
+.pulse { animation: pulse-ring 1.4s ease-in-out infinite; }
