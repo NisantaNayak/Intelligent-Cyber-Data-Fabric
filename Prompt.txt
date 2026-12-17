@@ -1,0 +1,584 @@
+
+# Project: Intelligent Cyber Data Fabric (ICDF)
+
+## 1. Your role
+
+Act as a senior enterprise solution architect, experienced React developer, cybersecurity data engineer, and UI/UX designer.
+
+Build a professional, interactive enterprise architecture visualization application named **Intelligent Cyber Data Fabric (ICDF)**.
+
+The application should explain how enterprise cybersecurity telemetry is collected, processed, analyzed, classified, stored, and distributed using Cribl, AWS infrastructure, and an agentic intelligence framework.
+
+This is not a generic cybersecurity monitoring dashboard. Its primary purpose is to visually communicate the platform architecture, data movement, routing decisions, intelligence capabilities, and cost optimization opportunities.
+
+## 2. Technology stack
+
+Use:
+
+- React with TypeScript
+- Vite
+- React Flow (@xyflow/react)
+- Tailwind CSS
+- shadcn/ui or equivalent accessible UI components
+- Lucide React icons
+- Official AWS architecture icons where appropriate
+- Recharts
+- Zustand for shared state
+- Framer Motion for subtle animations
+
+The project must run locally using npm and be compatible with Visual Studio Code and Visual Studio.
+
+Build the initial version using simulated data. Do not require live AWS, Cribl, Snowflake, or SIEM connectivity.
+
+Structure the application so that real backend integrations can be added later.
+
+## 3. Design direction
+
+Create a premium enterprise cybersecurity interface.
+
+Design requirements:
+
+- Modern dark theme with deep navy and charcoal backgrounds.
+- Optional light theme.
+- Teal and cyan accents for active telemetry.
+- Purple for AI agents and intelligence workflows.
+- Green for storage and healthy connections.
+- Amber for transformations and processing.
+- Red for detection-critical telemetry and failures.
+- Professional typography with clear visual hierarchy.
+- Subtle animations without excessive glowing effects.
+- Responsive layout optimized for desktop and large presentation screens.
+- Avoid unnecessary text, decorative cards, and excessive gradients.
+
+The application should be suitable for presenting to a CISO, enterprise architects, engineering leadership, FinOps teams, and SOC managers.
+
+## 4. Application navigation
+
+Create the following main navigation sections:
+
+1. Architecture Overview
+2. Live Data Flow
+3. Telemetry Registry
+4. Agentic Intelligence
+5. Routing Policies
+6. Storage & Retention
+7. AWS Infrastructure
+8. Cost & FinOps
+9. Integrations
+10. Settings
+
+Place the primary navigation in a collapsible left sidebar.
+
+Create a top header containing the application name, environment selector, simulation status, theme control, and presentation mode.
+
+## 5. Architecture Overview
+
+This is the default landing page and most important screen.
+
+Create an interactive architecture canvas using React Flow.
+
+Arrange the architecture from left to right across five main layers.
+
+### Layer 1: Data Sources
+
+Include:
+
+- CrowdStrike
+- Palo Alto
+- Okta
+- Active Directory
+- Qualys
+- ServiceNow
+- AWS
+- Azure
+- Infoblox
+- Forescout
+- SCCM
+- JAMF
+- CMDB
+- Application telemetry
+
+Group sources into logical categories:
+
+- Endpoint security
+- Network security
+- Identity security
+- Cloud security
+- Vulnerability management
+- Asset and business context
+- Application telemetry
+
+Each source node must display its name, icon, connection status, simulated daily data volume, and ingestion method.
+
+Supported ingestion methods include REST API, Syslog, Webhooks, Streaming, Batch and S3.
+
+### Layer 2: Cribl Telemetry Management
+
+Cribl is the primary telemetry collection and routing platform.
+
+Create a large expandable Cribl node containing:
+
+- Source collection
+- Parsing
+- Transformation
+- Classification
+- Deduplication
+- Enrichment
+- OCSF mapping
+- Persistent queues
+- Routing engine
+- Replay engine
+
+The Cribl component should receive data from multiple source applications and route data to multiple destinations simultaneously.
+
+Cribl is the preferred ingestion mechanism, but support optional direct native AWS ingestion where appropriate.
+
+Do not represent Cribl itself as permanent data storage.
+
+### Layer 3: AWS Data Foundation
+
+Show the following data zones:
+
+1. Bronze — Raw Landing Zone
+2. Silver — Normalized Security Events
+3. Gold — Curated Cyber Intelligence
+4. Archive — Historical Data
+5. Quarantine — Invalid or Unclassified Data
+
+Show the supporting AWS resources:
+
+- Amazon S3
+- AWS Glue
+- Glue Data Catalog
+- AWS Lake Formation
+- Amazon Athena
+- Amazon SQS
+- AWS Lambda
+- AWS Step Functions
+- Amazon EventBridge
+- Apache Iceberg
+- Amazon Kinesis as optional streaming infrastructure
+- Amazon Security Lake as an optional native AWS telemetry integration
+
+Clearly distinguish persistent storage, compute, catalog, governance, and streaming services.
+
+Show data lineage and transformations between the data zones.
+
+### Layer 4: Consumption and Integrations
+
+Include:
+
+- Splunk
+- CrowdStrike Falcon Next-Gen SIEM
+- Torq
+- Snowflake
+- ServiceNow
+- Cyber Intelligence Platform
+- Power BI
+- Threat hunting applications
+- AI assistants
+- Other enterprise applications
+
+Provide separate flows for real-time detection, analytical data consumption, historical investigation, automation, and incident response.
+
+### Layer 5: Agentic Intelligence & Control Plane
+
+Position this layer above or below the primary data plane, spanning the entire architecture.
+
+Include:
+
+- Data Discovery Agent
+- Data Quality Agent
+- OCSF Mapping Agent
+- Use Case Discovery Agent
+- Routing Recommendation Agent
+- Cost Optimization Agent
+- Retention Analysis Agent
+- Pipeline Monitoring Agent
+
+Use Amazon Bedrock, Lambda, Step Functions, Athena, and a metadata registry to represent the supporting intelligence infrastructure.
+
+The intelligence layer should analyze representative samples, schemas, profiling statistics, detection dependencies, and actual usage metrics.
+
+It should recommend changes to routing policies, storage policies, and transformations.
+
+AI agents must not independently discard detection-critical telemetry or deploy production routing changes.
+
+Show a return feedback connection from the intelligence plane to Cribl containing:
+
+Recommendation → Simulation → Validation → Human Approval → Deployment.
+
+Use dashed purple connections for policy and control flow to distinguish them from actual telemetry movement.
+
+## 6. Data flow behavior
+
+Implement three independent data processing paths.
+
+### Hot Path
+
+Cribl → SIEM → Torq or other supported automation.
+
+Purpose: low-latency detection and response.
+
+Visual color: red or orange.
+
+### Warm Path
+
+Cribl → S3 → SQS → Lambda or Glue → Athena.
+
+Purpose: near-real-time processing, investigation, and analysis.
+
+Visual color: blue.
+
+### Cold Path
+
+Cribl → S3 → Glue → Iceberg → Snowflake or other analytics applications.
+
+Purpose: historical analysis, security posture, reporting, and asset intelligence.
+
+Visual color: green.
+
+Data that is not sent to the SIEM should remain available in the approved landing or normalized storage layers according to its retention policy.
+
+Show that critical telemetry may be sent to both the SIEM and the data lake. Do not model these as mutually exclusive destinations.
+
+## 7. Architecture canvas interactions
+
+Implement the following functionality:
+
+- Zoom in and out.
+- Pan across the architecture.
+- Fit architecture to screen.
+- Full-screen presentation mode.
+- Expand and collapse layers.
+- Expand individual application nodes.
+- Toggle real-time, batch and policy flows.
+- Highlight upstream and downstream dependencies.
+- Display directional animated connections.
+- Filter data by application or telemetry category.
+- Reset the visualization.
+- Export the diagram to PNG or SVG, if supported by the selected libraries.
+
+When a user selects a node, open a contextual right-side detail panel.
+
+The panel should display:
+
+- Component name and responsibility
+- Technology used
+- Input and output connections
+- Simulated data volume
+- Processing latency
+- Associated AWS resources
+- Data classification
+- Retention
+- Estimated processing cost
+- Security considerations
+- Downstream consumers
+
+When an edge is selected, show the data type, format, direction, routing conditions, data volume, latency category, and destination.
+
+## 8. Data flow simulation
+
+Build a simulation engine using mock telemetry data.
+
+Provide controls to:
+
+- Start simulation
+- Pause simulation
+- Restart simulation
+- Adjust animation speed
+- Select a source application
+- Select a telemetry category
+- Choose a scenario
+
+Include these predefined scenarios:
+
+### Scenario A: CrowdStrike detection
+
+CrowdStrike sends an endpoint detection to Cribl.
+
+Cribl forwards the detection to the SIEM while retaining a copy in Amazon S3.
+
+The SIEM triggers a Torq workflow.
+
+Torq retrieves asset and vulnerability context and creates or updates a ServiceNow incident.
+
+### Scenario B: Palo Alto high-volume telemetry
+
+Palo Alto generates firewall logs.
+
+Cribl sends an approved detection-critical subset to the SIEM.
+
+Remaining authorized investigative telemetry is retained in S3.
+
+The agentic intelligence layer analyzes the telemetry and recommends optimized routing and retention.
+
+### Scenario C: Historical investigation
+
+A SOC analyst requests historical firewall events associated with an incident.
+
+Cribl retrieves the approved historical data from accessible S3 storage and forwards it into a scoped SIEM investigation index.
+
+If data is archived, visualize the restoration requirement before replay.
+
+### Scenario D: New telemetry source onboarding
+
+A new application sends data to Cribl.
+
+Data is written to the landing zone.
+
+AWS Glue profiles the data.
+
+The discovery and schema mapping agents identify the event types and recommend appropriate transformations.
+
+The routing agent recommends destinations.
+
+A human approves the configuration.
+
+Cribl applies the approved policy.
+
+### Scenario E: Destination outage
+
+Simulate a SIEM destination becoming unavailable.
+
+Display persistent queue growth, backpressure warnings, retries, and recovery.
+
+Show potential impact to other routes and explain that isolation depends on available queue capacity and configuration.
+
+## 9. Telemetry Registry
+
+Create a searchable and filterable enterprise telemetry inventory.
+
+Include these fields:
+
+- Source application
+- Data owner
+- Event category
+- Ingestion method
+- Raw daily volume
+- Compression ratio
+- Destination
+- Detection-critical classification
+- OCSF mapping status
+- Latency requirement
+- Retention policy
+- Data quality score
+- Estimated cost
+- Routing policy version
+- Last updated
+- Health status
+
+Allow the user to select a registry record and highlight its corresponding architecture path.
+
+## 10. Agentic Intelligence screen
+
+Display the intelligence agents as interactive components.
+
+For each agent, show:
+
+- Agent responsibility
+- Current simulated status
+- Input data
+- AWS resources
+- Last execution
+- Findings
+- Recommendations
+- Estimated impact
+- Approval status
+
+Create a recommendation center containing example findings:
+
+- High-volume telemetry with limited demonstrated detection usage.
+- Missing OCSF field mappings.
+- Duplicate records.
+- Unexpected schema changes.
+- Infrequently accessed historical data.
+- Opportunities to reduce premium SIEM ingestion.
+
+An individual recommendation should include its supporting evidence, proposed change, limitations, estimated savings, detection dependencies, and a simulated approval workflow.
+
+Clearly distinguish AI recommendations from validated policies.
+
+## 11. Routing Policy screen
+
+Create a policy visualization and management interface.
+
+Example policy fields:
+
+- Policy ID
+- Source
+- Event type
+- Filter condition
+- Destination
+- Retain raw copy
+- Data transformation
+- Latency class
+- Approval state
+- Policy version
+- Detection dependency
+- Estimated routed volume
+
+Provide a rule simulation feature that shows how changing a hypothetical routing policy affects destination volumes.
+
+Use a draft, review, approved, deployed, or rejected lifecycle.
+
+All policy changes are simulated in the initial frontend.
+
+## 12. Storage and Retention screen
+
+Create an interactive storage lifecycle visualization showing:
+
+- Hot storage: active SIEM data
+- Warm storage: S3 Standard
+- Infrequent access: S3 Standard-IA
+- Cold storage: Glacier Instant Retrieval
+- Archive: Glacier Flexible Retrieval or Deep Archive
+
+Allow users to adjust illustrative retention periods and see their estimated storage impact.
+
+Show separate storage figures for:
+
+- Raw data
+- Normalized data
+- Curated data
+- Archived data
+- Quarantined data
+
+Show how historical data can be restored and replayed.
+
+Retention periods must be configurable examples, not universal compliance requirements.
+
+## 13. Cost and FinOps screen
+
+Create an interactive cost calculator.
+
+Default simulation assumptions:
+
+- Total raw telemetry: 5 TB/day
+- Compression ratio: 3:1
+- SIEM routing percentage: 15%
+- Annual telemetry growth: 20%
+- Raw data retention: 365 days
+- SIEM price: illustrative configurable cost per GB
+
+Display:
+
+- Daily and monthly incoming telemetry
+- Data retained in S3
+- Data routed to the SIEM
+- Cribl licensing assumption
+- AWS compute cost
+- Storage cost
+- Query cost
+- AI processing cost
+- Data transfer cost
+- Estimated annual operating cost
+- Three-year TCO
+
+Provide side-by-side comparisons:
+
+1. Traditional SIEM-centric architecture
+2. Cribl + AWS Cyber Data Lake
+3. Cribl + Amazon Security Lake
+4. Intelligent Cyber Data Fabric
+
+Include sliders for telemetry volume, compression, SIEM routing percentage and retention.
+
+Update all dependent calculations and charts immediately.
+
+Clearly label every cost as illustrative unless supported by verified pricing. Do not claim guaranteed savings.
+
+## 14. AWS Infrastructure screen
+
+Provide an infrastructure visualization with logical AWS account boundaries.
+
+Include:
+
+- Security tooling account
+- Cyber data platform account
+- Analytics account
+- Archive account
+- Development and testing environment
+
+Show:
+
+- VPC boundaries
+- Availability zones
+- Distributed Cribl worker groups
+- S3 buckets
+- IAM roles
+- Encryption and KMS
+- Lake Formation
+- CloudWatch
+- Private endpoints
+- Secrets Manager
+
+Represent logical architecture and infrastructure deployment as separate selectable views.
+
+## 15. Data modeling
+
+Develop TypeScript interfaces for:
+
+- DataSource
+- TelemetryEvent
+- ArchitectureNode
+- DataFlowEdge
+- RoutingPolicy
+- AgentRecommendation
+- StorageTier
+- CostModel
+- Integration
+- SimulationScenario
+
+Use centralized mock datasets so the architecture, registry, simulation and cost screens remain consistent.
+
+Avoid hardcoding different volume figures across screens.
+
+## 16. Code organization
+
+Use a clean, modular structure:
+
+    src/
+      components/
+        architecture/
+        nodes/
+        edges/
+        charts/
+        common/
+      pages/
+      layouts/
+      data/
+      store/
+      services/
+      simulation/
+      types/
+      utils/
+      styles/
+
+Create reusable custom React Flow node and edge components for data sources, Cribl, AWS services, storage, applications, AI agents and governance.
+
+## 17. Development instructions
+
+First, provide a brief implementation plan and proposed file structure.
+
+Then build the complete working frontend.
+
+Do not stop after generating wireframes or static architecture images.
+
+Ensure that navigation, filters, node selection, simulation controls, routing recommendations, and cost calculations actually work.
+
+Use realistic but fictional telemetry data.
+
+Do not include real enterprise credentials, secrets or sensitive security telemetry.
+
+Add a README containing setup instructions, application capabilities, assumptions, and instructions for extending the mock application with real backend APIs.
+
+Ensure the following commands work:
+
+    npm install
+    npm run dev
+    npm run build
+
+Resolve TypeScript errors and verify that the production build succeeds.
+
+Prioritize visual quality, understandable data flow, reusable architecture, and functional interactions.
